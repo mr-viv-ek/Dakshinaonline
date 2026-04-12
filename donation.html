@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dakshina Online - Donate</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-..." crossorigin="anonymous" />
+    <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark" style="background: linear-gradient(110deg, #1e3c72, #2a5298, #c33764); box-shadow: 0 8px 20px rgba(0,0,0,0.35);">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="static/images/logo.png" alt="Dakshina Online" style="height: 60px; width: auto; margin-right: 14px;" />
+            <div>
+                <div style="font-size: 1.7rem; font-weight: 800; letter-spacing: 0.8px; line-height: 1;">Dakshina</div>
+                <small style="font-size: 0.8rem; color: rgba(255,255,255,0.9);">Wisdom  Community  Growth</small>
+            </div>
+        </a>
+        <div class="d-flex">
+            <a class="btn btn-outline-warning me-2" href="donation.html">Donate</a>
+            <a class="btn btn-outline-light me-2" href="index.html">Home</a>
+            <a class="btn btn-outline-light" href="about.html">About</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container" style="padding-top: 120px; padding-bottom: 60px;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="text-center mb-5">
+                <h1 class="mb-3">Support Dakshina Online</h1>
+                <p class="lead text-muted">Your donation helps us preserve and share the teachings of temples, priests, and sadhus with the world.</p>
+            </div>
+
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h2 class="card-title mb-4">Make a Donation</h2>
+
+                    <div class="alert alert-info mb-4">
+                        <strong>Note:</strong> This is a demonstration page. In production, this would integrate with a real payment gateway.
+                    </div>
+
+                    <form id="donationForm" method="post" action="#">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Donation Amount</label>
+                            <div class="btn-group w-100 mb-3" role="group">
+                                <input type="radio" class="btn-check" name="amount" id="amount_10" value="10" onchange="updateAmount()">
+                                <label class="btn btn-outline-primary" for="amount_10">&#8377;10</label>
+                                <input type="radio" class="btn-check" name="amount" id="amount_50" value="50" onchange="updateAmount()">
+                                <label class="btn btn-outline-primary" for="amount_50">&#8377;50</label>
+                                <input type="radio" class="btn-check" name="amount" id="amount_100" value="100" onchange="updateAmount()">
+                                <label class="btn btn-outline-primary" for="amount_100">&#8377;100</label>
+                                <input type="radio" class="btn-check" name="amount" id="amount_500" value="500" onchange="updateAmount()">
+                                <label class="btn btn-outline-primary" for="amount_500">&#8377;500</label>
+                                <input type="radio" class="btn-check" name="amount" id="amount_custom" value="custom" onchange="updateAmount()">
+                                <label class="btn btn-outline-primary" for="amount_custom">Custom</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-4" id="customAmountDiv" style="display: none;">
+                            <label for="customAmount" class="form-label">Enter Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text">&#8377;</span>
+                                <input type="number" class="form-control" id="customAmount" placeholder="Enter amount" min="1" step="1" />
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="donorName" class="form-label">Your Name (Optional)</label>
+                            <input type="text" class="form-control" id="donorName" name="donorName" placeholder="Enter your name" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="donorEmail" class="form-label">Email Address (Optional)</label>
+                            <input type="email" class="form-control" id="donorEmail" name="donorEmail" placeholder="Enter your email" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" id="message" name="message" rows="3" placeholder="Share your thoughts or dedicate this donation..."></textarea>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="anonymous" name="anonymous" checked>
+                            <label class="form-check-label" for="anonymous">Keep my donation anonymous</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 mb-3">Proceed to Payment</button>
+                    </form>
+
+                    <div class="alert alert-warning mt-4">
+                        <strong>Payment Methods:</strong> In a live application, this would support UPI, Cards, NetBanking, and Wallets.
+                    </div>
+
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Scan the QR code to donate</h5>
+                            <p class="text-muted small">This is a placeholder QR image for demonstration purposes.</p>
+                            <img src="static/images/qr-code.svg" alt="Dummy QR code for donations" class="img-fluid mx-auto d-block" style="max-width: 260px;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">?? Mission</h5>
+                            <p class="card-text small">Preserve and promote spiritual knowledge from temples and spiritual leaders.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">?? Reach</h5>
+                            <p class="card-text small">Share teachings globally and make spiritual wisdom accessible to everyone.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">?? Impact</h5>
+                            <p class="card-text small">Every donation directly supports maintaining and growing our platform.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <h3 class="h5 mb-3">Recent Donations</h3>
+                <div class="alert alert-secondary">Recent donations will appear here when the site is running with a backend.</div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <p class="text-muted">Have questions? Contact us at support@dakshinaonline.com</p>
+                <a href="index.html" class="btn btn-outline-secondary">? Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-dark text-light pt-4 pb-3 mt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h5>Contact</h5>
+                <p class="small mb-1">Dakshina Online Pvt. Ltd.</p>
+                <p class="small mb-1">123 Spiritual Lane, Harmony City</p>
+                <p class="small mb-1">Email: support@dakshinaonline.com</p>
+                <p class="small mb-0">Phone: +91 98765 43210</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled small">
+                    <li><a class="text-light" href="index.html">Home</a></li>
+                    <li><a class="text-light" href="donation.html">Donate</a></li>
+                    <li><a class="text-light" href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5>About</h5>
+                <p class="small mb-0">Dakshina Online connects seekers with authentic spiritual content from temples, priests, and sages.</p>
+            </div>
+        </div>
+        <div class="text-center pt-2 border-top border-secondary mt-3 small">  2026 Dakshina Online. All rights reserved.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-..." crossorigin="anonymous"></script>
+<script>
+function updateAmount() {
+    const customDiv = document.getElementById('customAmountDiv');
+    const customOption = document.getElementById('amount_custom').checked;
+    customDiv.style.display = customOption ? 'block' : 'none';
+}
+</script>
+</body>
+</html>
