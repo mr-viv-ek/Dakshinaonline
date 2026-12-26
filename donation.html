@@ -42,10 +42,12 @@
         </form>
 
         <aside class="donation-summary">
-          <h3>How your gift can help</h3>
-          <ul><li>Support a reviewed household need</li><li>Reduce urgent pressure from debt</li><li>Fund a practical recovery plan</li></ul>
-          <img src="static/images/qr-code.jpeg" alt="Demo QR code for donations">
-          <p style="color:var(--muted);font-size:13px;text-align:center">Sample QR code only. No live payment is connected to this website.</p>
+          <h3>Scan to donate</h3>
+          <img src="static/images/qr-code.jpeg?v=20261226" alt="QR code for donations">
+          <p style="color:var(--muted);font-size:13px;text-align:center">Scan this QR code using your payment app.</p>
+          <button class="btn btn-secondary" type="button" id="downloadEntries" style="width:100%;margin-top:14px">Download Excel/CSV</button>
+          <div id="recentEntries" style="margin-top:18px"></div>
+          <p style="color:var(--muted);font-size:12px;margin-bottom:0">Demo entries are saved in this browser. Local server entries are appended to <strong>donations.csv</strong>.</p>
         </aside>
       </div>
     </section>
@@ -62,7 +64,50 @@
     const amountButtons=[...document.querySelectorAll('.amount-button')];
     const customField=document.querySelector('#customField');
     const submitButton=document.querySelector('#donationForm button[type="submit"]');
+    const storageKey='dakshina-donation-entries';
     let amount=1000;
+
+    function getEntries(){
+      try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{return []}
+    }
+
+    function saveEntry(entry){
+      const entries=getEntries();
+      entries.push(entry);
+      localStorage.setItem(storageKey,JSON.stringify(entries));
+      renderEntries();
+    }
+
+    function renderEntries(){
+      const entries=getEntries();
+      const container=document.querySelector('#recentEntries');
+      if(!entries.length){container.innerHTML='<p style="color:var(--muted);font-size:13px">No recorded donations yet.</p>';return}
+      container.innerHTML='<h4 style="font-size:15px;margin:0 0 8px">Recent entries</h4>'+entries.slice(-3).reverse().map(entry=>
+        `<p style="border-top:1px solid var(--line);padding-top:8px;margin:8px 0;font-size:13px"><strong>₹${Number(entry.amount).toLocaleString('en-IN')}</strong><br>${entry.name||'Anonymous'} · ${new Date(entry.timestamp).toLocaleDateString()}</p>`
+      ).join('');
+    }
+
+    function csvEscape(value){
+      const text=String(value??'').replace(/\r?\n/g,' ');
+      return '"'+text.replace(/"/g,'""')+'"';
+    }
+
+    document.querySelector('#downloadEntries').addEventListener('click',()=>{
+      const entries=getEntries();
+      if(!entries.length){alert('No donations have been recorded yet.');return}
+      const header=['ID','Timestamp','Amount','Name','Email','Message','Status'];
+      const rows=entries.map(entry=>[entry.id,entry.timestamp,entry.amount,entry.name,entry.email,entry.message,entry.status]);
+      const csv='\ufeff'+[header,...rows].map(row=>row.map(csvEscape).join(',')).join('\r\n');
+      const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='dakshina-donations.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
 
     amountButtons.forEach(button=>button.addEventListener('click',()=>{
       amountButtons.forEach(item=>item.classList.remove('active'));
@@ -84,12 +129,35 @@
       submitButton.innerHTML=amount ? `Continue with ₹${amount.toLocaleString('en-IN')} <span aria-hidden="true">→</span>` : 'Enter a gift amount <span aria-hidden="true">→</span>';
     });
 
-    document.querySelector('#donationForm').addEventListener('submit',event=>{
+    document.querySelector('#donationForm').addEventListener('submit',async event=>{
       event.preventDefault();
       if(amount==='custom'||amount<=0){document.querySelector('#customAmount').focus();return}
+
+      const entry={
+        id:'DK-'+Date.now().toString(36).toUpperCase(),
+        timestamp:new Date().toISOString(),
+        amount,
+        name:document.querySelector('#donorName').value.trim(),
+        email:document.querySelector('#donorEmail').value.trim(),
+        message:document.querySelector('#message').value.trim(),
+        status:'Demo registered'
+      };
+
+      saveEntry(entry);
+      let serverSaved=false;
+      try{
+        const response=await fetch('/api/donations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
+        serverSaved=response.ok;
+      }catch{}
+
       document.querySelector('#formMessage').style.display='block';
-      submitButton.textContent='Gift recorded in demo';
+      document.querySelector('#formMessage').textContent=serverSaved
+        ? 'Thank you. Your demo donation was saved to the donations spreadsheet.'
+        : 'Thank you. Your demo donation was saved in this browser. Download the Excel/CSV to keep a copy.';
+      submitButton.textContent='Donation recorded';
     });
+
+    renderEntries();
   </script>
 </body>
 </html>
