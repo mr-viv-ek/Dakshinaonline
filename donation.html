@@ -43,11 +43,10 @@
 
         <aside class="donation-summary">
           <h3>Scan to donate</h3>
-          <img src="static/images/qr-code.jpeg?v=20261226" alt="QR code for donations">
+          <img src="static/images/about/qr-code.jpeg?v=20261226" alt="QR code for donations">
           <p style="color:var(--muted);font-size:13px;text-align:center">Scan this QR code using your payment app.</p>
-          <button class="btn btn-secondary" type="button" id="downloadEntries" style="width:100%;margin-top:14px">Download Excel/CSV</button>
           <div id="recentEntries" style="margin-top:18px"></div>
-          <p style="color:var(--muted);font-size:12px;margin-bottom:0">Demo entries are saved in this browser. Local server entries are appended to <strong>donations.csv</strong>.</p>
+          <p style="color:var(--muted);font-size:12px;margin-bottom:0">Demo entries are saved in this browser.</p>
         </aside>
       </div>
     </section>
@@ -74,6 +73,7 @@
     function saveEntry(entry){
       const entries=getEntries();
       entries.push(entry);
+      while(entries.length>3){entries.shift()}
       localStorage.setItem(storageKey,JSON.stringify(entries));
       renderEntries();
     }
@@ -86,28 +86,6 @@
         `<p style="border-top:1px solid var(--line);padding-top:8px;margin:8px 0;font-size:13px"><strong>₹${Number(entry.amount).toLocaleString('en-IN')}</strong><br>${entry.name||'Anonymous'} · ${new Date(entry.timestamp).toLocaleDateString()}</p>`
       ).join('');
     }
-
-    function csvEscape(value){
-      const text=String(value??'').replace(/\r?\n/g,' ');
-      return '"'+text.replace(/"/g,'""')+'"';
-    }
-
-    document.querySelector('#downloadEntries').addEventListener('click',()=>{
-      const entries=getEntries();
-      if(!entries.length){alert('No donations have been recorded yet.');return}
-      const header=['ID','Timestamp','Amount','Name','Email','Message','Status'];
-      const rows=entries.map(entry=>[entry.id,entry.timestamp,entry.amount,entry.name,entry.email,entry.message,entry.status]);
-      const csv='\ufeff'+[header,...rows].map(row=>row.map(csvEscape).join(',')).join('\r\n');
-      const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-      const url=URL.createObjectURL(blob);
-      const link=document.createElement('a');
-      link.href=url;
-      link.download='dakshina-donations.csv';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-    });
 
     amountButtons.forEach(button=>button.addEventListener('click',()=>{
       amountButtons.forEach(item=>item.classList.remove('active'));
@@ -153,7 +131,7 @@
       document.querySelector('#formMessage').style.display='block';
       document.querySelector('#formMessage').textContent=serverSaved
         ? 'Thank you. Your demo donation was saved to the donations spreadsheet.'
-        : 'Thank you. Your demo donation was saved in this browser. Download the Excel/CSV to keep a copy.';
+        : 'Thank you. Your demo donation was saved in this browser.';
       submitButton.textContent='Donation recorded';
     });
 
