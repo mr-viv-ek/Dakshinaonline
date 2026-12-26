@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-label="A family finding hope and financial relief">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ddebe3"/><stop offset="1" stop-color="#f4ead8"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edba72"/><stop offset="1" stop-color="#d98a48"/></linearGradient>
+  </defs>
+  <rect width="900" height="720" rx="48" fill="url(#bg)"/>
+  <circle cx="708" cy="148" r="76" fill="url(#sun)" opacity=".9"/>
+  <path d="M0 570C170 520 300 625 470 566c170-60 280-30 430 20v134H0z" fill="#c2d6c9"/>
+  <rect x="270" y="245" width="360" height="300" rx="18" fill="#fffdf8" stroke="#21483d" stroke-width="10"/>
+  <path d="M238 270l212-160 212 160z" fill="#356b5a"/>
+  <rect x="405" y="365" width="90" height="180" rx="8" fill="#d69d55"/>
+  <rect x="310" y="320" width="72" height="72" rx="8" fill="#dce9ef" stroke="#21483d" stroke-width="7"/>
+  <rect x="518" y="320" width="72" height="72" rx="8" fill="#dce9ef" stroke="#21483d" stroke-width="7"/>
+  <path d="M346 320v72M310 356h72M554 320v72M518 356h72" stroke="#21483d" stroke-width="5"/>
+  <circle cx="238" cy="510" r="58" fill="#a96f50"/><circle cx="238" cy="462" r="34" fill="#242b29"/><path d="M180 600c12-68 45-98 58-98s48 30 60 98z" fill="#6f9c88"/>
+  <circle cx="662" cy="510" r="58" fill="#c98c65"/><circle cx="662" cy="462" r="34" fill="#4d3930"/><path d="M604 600c12-68 45-98 58-98s48 30 60 98z" fill="#d69d55"/>
+  <circle cx="450" cy="510" r="68" fill="#9a6650"/><circle cx="450" cy="450" r="40" fill="#272b29"/><path d="M378 600c14-76 52-112 72-112s58 36 72 112z" fill="#f7f2e8"/>
+  <path d="M450 370c-25 20-25 48 0 68 25-20 25-48 0-68z" fill="#d69d55"/>
+  <path d="M430 404h40" stroke="#21483d" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#fff" opacity=".9"><circle cx="118" cy="170" r="8"/><circle cx="150" cy="132" r="5"/><circle cx="104" cy="108" r="3"/></g>
+</svg>
