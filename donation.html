@@ -38,7 +38,7 @@
           <div class="field"><label for="donorEmail">Email <span style="color:#89928f">(optional)</span></label><input id="donorEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
           <div class="field"><label for="message">Message <span style="color:#89928f">(optional)</span></label><textarea id="message" rows="3" placeholder="Add a note of encouragement"></textarea></div>
           <button class="btn btn-primary" type="submit">Continue with ₹1,000 <span aria-hidden="true">→</span></button>
-          <div class="form-message" id="formMessage" role="status">Thank you. This is a demo form; no payment has been processed.</div>
+          <div class="form-message" id="formMessage" role="status">Thank you.</div>
         </form>
 
         <aside class="donation-summary">
@@ -46,7 +46,7 @@
           <img src="static/images/about/qr-code.jpeg?v=20261226" alt="QR code for donations">
           <p style="color:var(--muted);font-size:13px;text-align:center">Scan this QR code using your payment app.</p>
           <div id="recentEntries" style="margin-top:18px"></div>
-          <p style="color:var(--muted);font-size:12px;margin-bottom:0">Demo entries are saved in this browser.</p>
+          <p style="color:var(--muted);font-size:12px;margin-bottom:0"></p>
         </aside>
       </div>
     </section>
@@ -130,8 +130,8 @@
 
       document.querySelector('#formMessage').style.display='block';
       document.querySelector('#formMessage').textContent=serverSaved
-        ? 'Thank you. Your demo donation was saved to the donations spreadsheet.'
-        : 'Thank you. Your demo donation was saved in this browser.';
+        ? 'Thank you. Your donation was saved.'
+        : 'Thank you. Your donation was saved.';
       submitButton.textContent='Donation recorded';
     });
 
