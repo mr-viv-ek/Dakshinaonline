@@ -1,178 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dakshina Online - Donate</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-..." crossorigin="anonymous" />
-    <link rel="stylesheet" href="static/css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Make a contribution to Dakshina's debt-relief initiative.">
+  <title>Donate — Dakshina</title>
+  <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-<nav class="navbar fixed-top navbar-expand-lg navbar-dark" style="background: linear-gradient(110deg, #1e3c72, #2a5298, #c33764); box-shadow: 0 8px 20px rgba(0,0,0,0.35);">
-    <div class="container-fluid">
-        <a class="navbar-brand d-flex align-items-center" href="index.html">
-            <img src="static/images/logo.png" alt="Dakshina Online" style="height: 60px; width: auto; margin-right: 14px;" />
-            <div>
-                <div style="font-size: 1.7rem; font-weight: 800; letter-spacing: 0.8px; line-height: 1;">Dakshina</div>
-                <small style="font-size: 0.8rem; color: rgba(255,255,255,0.9);">Wisdom  Community  Growth</small>
-            </div>
-        </a>
-        <div class="d-flex">
-            <a class="btn btn-outline-warning me-2" href="donation.html">Donate</a>
-            <a class="btn btn-outline-light me-2" href="index.html">Home</a>
-            <a class="btn btn-outline-light" href="about.html">About</a>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">D</span><span>Dakshina</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a><a href="about.html">Our work</a><a href="index.html#stories">Stories</a>
+        <a class="btn btn-primary" href="donation.html">Donate now</a>
+      </div>
     </div>
-</nav>
+  </nav>
 
-<div class="container" style="padding-top: 120px; padding-bottom: 60px;">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="text-center mb-5">
-                <h1 class="mb-3">Support Dakshina Online</h1>
-                <p class="lead text-muted">Your donation helps us preserve and share the teachings of temples, priests, and sadhus with the world.</p>
-            </div>
+  <main id="main">
+    <header class="page-hero"><div class="container"><span class="eyebrow">Choose to help</span><h1>Make room for a way forward.</h1><p>Your contribution supports reviewed relief needs and practical guidance for people facing debt.</p></div></header>
 
-            <div class="card shadow-lg">
-                <div class="card-body p-5">
-                    <h2 class="card-title mb-4">Make a Donation</h2>
+    <section class="section">
+      <div class="container donation-layout">
+        <form class="form-card" id="donationForm">
+          <h2>Choose a gift</h2>
+          <div class="amount-grid" aria-label="Donation amount">
+            <button class="amount-button" type="button" data-amount="500">₹500</button>
+            <button class="amount-button active" type="button" data-amount="1000">₹1,000</button>
+            <button class="amount-button" type="button" data-amount="2500">₹2,500</button>
+            <button class="amount-button" type="button" data-amount="custom">Custom</button>
+          </div>
+          <div class="field" id="customField" hidden><label for="customAmount">Custom amount (₹)</label><input id="customAmount" type="number" min="1" placeholder="Enter an amount"></div>
+          <div class="field"><label for="donorName">Name <span style="color:#89928f">(optional)</span></label><input id="donorName" type="text" autocomplete="name" placeholder="Your name"></div>
+          <div class="field"><label for="donorEmail">Email <span style="color:#89928f">(optional)</span></label><input id="donorEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="message">Message <span style="color:#89928f">(optional)</span></label><textarea id="message" rows="3" placeholder="Add a note of encouragement"></textarea></div>
+          <button class="btn btn-primary" type="submit">Continue with ₹1,000 <span aria-hidden="true">→</span></button>
+          <div class="form-message" id="formMessage" role="status">Thank you. This is a demo form; no payment has been processed.</div>
+        </form>
 
-                    <div class="alert alert-info mb-4">
-                        <strong> A small donation can make a big difference! Your support helps us maintain our platform and help the needy.</strong>
-                    </div>
+        <aside class="donation-summary">
+          <h3>How your gift can help</h3>
+          <ul><li>Support a reviewed household need</li><li>Reduce urgent pressure from debt</li><li>Fund a practical recovery plan</li></ul>
+          <img src="static/images/qr-code.jpeg" alt="Demo QR code for donations">
+          <p style="color:var(--muted);font-size:13px;text-align:center">Sample QR code only. No live payment is connected to this website.</p>
+        </aside>
+      </div>
+    </section>
 
-                    <div class="card shadow-sm mb-4">
-                        <div class="card-body text-center">
-                            <h5 class="card-title">Scan the QR code to donate</h5>
-                            <p class="text-muted small">Kindly make payment using the QR below. Thanks for your support!</p>
-                            <img src="static/images/qr-code.jpeg" alt="Dummy QR code for donations" class="img-fluid mx-auto d-block" style="max-width: 260px;" />
-                        </div>
-                    </div>
+    <section class="trust-strip"><div class="container trust-grid"><div class="trust-item"><span class="trust-icon">✓</span><div><strong>Need-led</strong><span>Individual case review</span></div></div><div class="trust-item"><span class="trust-icon">◎</span><div><strong>Private</strong><span>Dignity comes first</span></div></div><div class="trust-item"><span class="trust-icon">♥</span><div><strong>Purposeful</strong><span>A clear plan for use</span></div></div></div></section>
+  </main>
 
-                    <form id="donationForm" method="post" action="#">
-                        <div class="mb-4">
-                            <label class="form-label fw-bold">Donation Amount</label>
-                            <div class="btn-group w-100 mb-3" role="group">
-                                <input type="radio" class="btn-check" name="amount" id="amount_10" value="10" onchange="updateAmount()">
-                                <label class="btn btn-outline-primary" for="amount_10">&#8377;10</label>
-                                <input type="radio" class="btn-check" name="amount" id="amount_50" value="50" onchange="updateAmount()">
-                                <label class="btn btn-outline-primary" for="amount_50">&#8377;50</label>
-                                <input type="radio" class="btn-check" name="amount" id="amount_100" value="100" onchange="updateAmount()">
-                                <label class="btn btn-outline-primary" for="amount_100">&#8377;100</label>
-                                <input type="radio" class="btn-check" name="amount" id="amount_500" value="500" onchange="updateAmount()">
-                                <label class="btn btn-outline-primary" for="amount_500">&#8377;500</label>
-                                <input type="radio" class="btn-check" name="amount" id="amount_custom" value="custom" onchange="updateAmount()">
-                                <label class="btn btn-outline-primary" for="amount_custom">Custom</label>
-                            </div>
-                        </div>
+  <footer><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark">D</span><span>Dakshina</span></a><p>Compassionate support for people navigating debt and financial hardship.</p></div><div><h3>Explore</h3><div class="footer-links"><a href="about.html">Our work</a><a href="index.html#stories">Stories</a><a href="donation.html">Donate</a></div></div><div><h3>Support</h3><div class="footer-links"><a href="mailto:help@dakshina.org">help@dakshina.org</a><a href="about.html#privacy">Privacy & dignity</a></div></div></div><div class="copyright">© 2026 Dakshina. Community relief initiative.</div></div></footer>
 
-                        <div class="mb-4" id="customAmountDiv" style="display: none;">
-                            <label for="customAmount" class="form-label">Enter Amount</label>
-                            <div class="input-group">
-                                <span class="input-group-text">&#8377;</span>
-                                <input type="number" class="form-control" id="customAmount" placeholder="Enter amount" min="1" step="1" />
-                            </div>
-                        </div>
+  <script>
+    const menuButton=document.querySelector('.menu-button'), navLinks=document.querySelector('.nav-links');
+    menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',open)});
 
-                        <div class="mb-4">
-                            <label for="donorName" class="form-label">Your Name (Optional)</label>
-                            <input type="text" class="form-control" id="donorName" name="donorName" placeholder="Enter your name" />
-                        </div>
+    const amountButtons=[...document.querySelectorAll('.amount-button')];
+    const customField=document.querySelector('#customField');
+    const submitButton=document.querySelector('#donationForm button[type="submit"]');
+    let amount=1000;
 
-                        <div class="mb-4">
-                            <label for="donorEmail" class="form-label">Email Address (Optional)</label>
-                            <input type="email" class="form-control" id="donorEmail" name="donorEmail" placeholder="Enter your email" />
-                        </div>
+    amountButtons.forEach(button=>button.addEventListener('click',()=>{
+      amountButtons.forEach(item=>item.classList.remove('active'));
+      button.classList.add('active');
+      if(button.dataset.amount==='custom'){
+        customField.hidden=false;
+        document.querySelector('#customAmount').focus();
+        amount='custom';
+        submitButton.innerHTML='Continue with custom gift <span aria-hidden="true">→</span>';
+      }else{
+        customField.hidden=true;
+        amount=Number(button.dataset.amount);
+        submitButton.innerHTML=`Continue with ₹${amount.toLocaleString('en-IN')} <span aria-hidden="true">→</span>`;
+      }
+    }));
 
-                        <div class="mb-4">
-                            <label for="message" class="form-label">Message (Optional)</label>
-                            <textarea class="form-control" id="message" name="message" rows="3" placeholder="Share your thoughts or dedicate this donation..."></textarea>
-                        </div>
+    document.querySelector('#customAmount').addEventListener('input',event=>{
+      amount=Number(event.target.value)||0;
+      submitButton.innerHTML=amount ? `Continue with ₹${amount.toLocaleString('en-IN')} <span aria-hidden="true">→</span>` : 'Enter a gift amount <span aria-hidden="true">→</span>';
+    });
 
-                        <div class="form-check mb-4">
-                            <input class="form-check-input" type="checkbox" id="anonymous" name="anonymous" checked>
-                            <label class="form-check-label" for="anonymous">Keep my donation anonymous</label>
-                        </div>
-
-                        <button type="submit" class="btn btn-success btn-lg w-100 mb-3">Register Payment</button>
-                    </form>
-
-                </div>
-            </div>
-
-            <div class="row mt-5">
-                <div class="col-md-4">
-                    <div class="card text-center">
-                        <div class="card-body">
-                            <h5 class="card-title">Mission</h5>
-                            <p class="card-text small">Preserve and promote spiritual knowledge from temples and spiritual leaders.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card text-center">
-                        <div class="card-body">
-                            <h5 class="card-title">Reach</h5>
-                            <p class="card-text small">Share teachings globally and make spiritual wisdom accessible to everyone.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card text-center">
-                        <div class="card-body">
-                            <h5 class="card-title">Impact</h5>
-                            <p class="card-text small">Every donation directly supports maintaining and growing our platform.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-5">
-                <h3 class="h5 mb-3">Recent Donations</h3>
-                <div class="alert alert-secondary">Recent donations will appear here when the site is running with a backend.</div>
-            </div>
-
-            <div class="mt-4 text-center">
-                <p class="text-muted">Have questions? Contact us at support@dakshinaonline.com</p>
-                <a href="index.html" class="btn btn-outline-secondary">Back to Home</a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<footer class="bg-dark text-light pt-4 pb-3 mt-4">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-4 mb-3">
-                <h5>Contact</h5>
-                <p class="small mb-1">Dakshina Online Pvt. Ltd.</p>
-                <p class="small mb-1">123 Spiritual Lane, Harmony City</p>
-                <p class="small mb-1">Email: support@dakshinaonline.com</p>
-            </div>
-            <div class="col-md-4 mb-3">
-                <h5>Quick Links</h5>
-                <ul class="list-unstyled small">
-                    <li><a class="text-light" href="index.html">Home</a></li>
-                    <li><a class="text-light" href="donation.html">Donate</a></li>
-                    <li><a class="text-light" href="about.html">About</a></li>
-                </ul>
-            </div>
-            <div class="col-md-4 mb-3">
-                <h5>About</h5>
-                <p class="small mb-0">Dakshina Online connects seekers with authentic spiritual content from temples, priests, and sages.</p>
-            </div>
-        </div>
-        <div class="text-center pt-2 border-top border-secondary mt-3 small">  2026 Dakshina Online. All rights reserved.</div>
-    </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-..." crossorigin="anonymous"></script>
-<script>
-function updateAmount() {
-    const customDiv = document.getElementById('customAmountDiv');
-    const customOption = document.getElementById('amount_custom').checked;
-    customDiv.style.display = customOption ? 'block' : 'none';
-}
-</script>
+    document.querySelector('#donationForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      if(amount==='custom'||amount<=0){document.querySelector('#customAmount').focus();return}
+      document.querySelector('#formMessage').style.display='block';
+      submitButton.textContent='Gift recorded in demo';
+    });
+  </script>
 </body>
 </html>

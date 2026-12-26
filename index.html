@@ -1,121 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dakshina Online - Home</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-..." crossorigin="anonymous" />
-    <link rel="stylesheet" href="static/css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dakshina helps families find a safe, dignified way through overwhelming debt.">
+  <title>Dakshina — Help families find a way forward</title>
+  <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-<nav class="navbar fixed-top navbar-expand-lg navbar-dark" style="background: linear-gradient(110deg, #1e3c72, #2a5298, #c33764); box-shadow: 0 8px 20px rgba(0,0,0,0.35);">
-    <div class="container-fluid">
-        <a class="navbar-brand d-flex align-items-center" href="index.html">
-            <img src="static/images/logo.png" alt="Dakshina Online" style="height: 60px; width: auto; margin-right: 14px;" />
-            <div>
-                <div style="font-size: 1.7rem; font-weight: 800; letter-spacing: 0.8px; line-height: 1;">Dakshina</div>
-                <small style="font-size: 0.8rem; color: rgba(255,255,255,0.9);">Wisdom  Community  Growth</small>
-            </div>
-        </a>
-        <div class="d-flex">
-            <a class="btn btn-outline-warning me-2" href="donation.html">Donate</a>
-            <a class="btn btn-outline-light me-2" href="index.html">Home</a>
-            <a class="btn btn-outline-light" href="about.html">About</a>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Dakshina home">
+        <span class="brand-mark">D</span>
+        <span>Dakshina</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our work</a>
+        <a href="#stories">Stories</a>
+        <a class="btn btn-primary" href="donation.html">Donate now</a>
+      </div>
     </div>
-</nav>
+  </nav>
 
-<div class="container" style="padding-top: 120px; padding-bottom: 60px;">
-    <div class="alert alert-info alert-dismissible fade show mb-4" role="alert">
-        <div class="row align-items-center">
-            <div class="col-md-8">
-                <h4 class="alert-heading mb-2">Support Dakshina Online</h4>
-                <p class="mb-0">Your donation helps us preserve and share the teachings of temples, priests, and sadhus worldwide.</p>
-            </div>
-            <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                <a href="donation.html" class="btn btn-warning btn-sm">Make a Donation</a>
-            </div>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy-wrap">
+          <span class="eyebrow">Debt relief with dignity</span>
+          <h1>No one should face debt alone.</h1>
+          <p class="hero-copy">When unexpected expenses, illness, or lost income take over, families can feel trapped. We help them reduce urgent burdens and build a safe path toward stability.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="donation.html">Give a gift of relief <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="about.html">See how it works</a>
+          </div>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-
-    <div class="row">
-        <div class="col-lg-8">
-            <h1 class="mb-4">Latest Updates</h1>
-            <div class="row">
-                <div class="col-md-6 mb-4">
-                    <div class="card h-100">
-                        <img src="static/images/about.png" class="card-img-top" alt="Spiritual journey" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">Connecting Devotees</h5>
-                            <p class="card-text">Explore articles, rituals, and teachings from temples and spiritual leaders across India.</p>
-                            <div class="mt-auto d-flex gap-2">
-                                <a href="about.html" class="btn btn-primary btn-sm flex-grow-1">Learn More</a>
-                                <a href="donation.html" class="btn btn-success btn-sm flex-grow-1 text-white" title="Support this cause"><i class="bi bi-heart-fill"></i> Donate</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4">
-                    <div class="card h-100">
-                        <img src="static/images/logo.png" class="card-img-top" alt="Community" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">Join the Community</h5>
-                            <p class="card-text">Support the platform that brings spiritual knowledge and seva opportunities to seekers everywhere.</p>
-                            <div class="mt-auto">
-                                <a href="donation.html" class="btn btn-success btn-sm w-100 text-white">Contribute Now</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="hero-visual">
+          <img src="static/images/about/about2.png" alt="People gathering in a community temple">
+          <div class="hero-card">
+            <strong>₹4,80,000</strong>
+            <p>community relief goal</p>
+            <div class="progress" aria-label="68 percent of goal reached"><span></span></div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="col-lg-4">
-            <div class="card mb-4">
-                <div class="card-header bg-success text-white">
-                    <h5 class="mb-0">Featured Support</h5>
-                </div>
-                <div class="card-body">
-                    <p class="small">Every contribution helps maintain temples, support priests, and keep sacred traditions alive online.</p>
-                    <p class="mb-0"><strong>Platform Goals</strong></p>
-                    <ul class="small">
-                        <li>Preserve devotional content</li>
-                        <li>Share spiritual teachings globally</li>
-                        <li>Make giving simple and meaningful</li>
-                    </ul>
-                </div>
-            </div>
+    <section class="trust-strip" aria-label="Our commitments">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">✓</span><div><strong>Verified needs</strong><span>Cases reviewed individually</span></div></div>
+        <div class="trust-item"><span class="trust-icon">◎</span><div><strong>Transparent use</strong><span>Clear allocation reports</span></div></div>
+        <div class="trust-item"><span class="trust-icon">♥</span><div><strong>Human support</strong><span>Privacy and dignity first</span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="stories">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">Real pathways forward</span><h2>Relief begins with listening.</h2></div>
+          <a class="btn btn-secondary" href="about.html">Our approach</a>
         </div>
-    </div>
-</div>
+        <div class="story-grid">
+          <article class="story-card">
+            <img src="static/images/about/about3.png" alt="Community worship gathering">
+            <div class="story-body"><span class="tag">Medical debt</span><h3>A chance to recover</h3><p>Our support can help a family redirect limited income from emergency loans toward treatment and daily needs.</p><div class="story-meta"><strong>Urgent support</strong><span>Illustrative</span></div></div>
+          </article>
+          <article class="story-card">
+            <img src="static/images/about/about4.png" alt="People sharing an evening gathering">
+            <div class="story-body"><span class="tag">Income loss</span><h3>Restarting with stability</h3><p>Short-term relief and practical guidance give a household the space to regain work and plan sustainably.</p><div class="story-meta"><strong>Rebuilding</strong><span>Illustrative</span></div></div>
+          </article>
+          <article class="story-card">
+            <img src="static/images/about/about5.png" alt="Community members taking part in a ceremony">
+            <div class="story-body"><span class="tag">Family support</span><h3>Protecting the home</h3><p>Targeted assistance can prevent a temporary crisis from becoming a chain of debt or housing hardship.</p><div class="story-meta"><strong>Prevention</strong><span>Illustrative</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<footer class="bg-dark text-light pt-4 pb-3">
+    <section class="section impact">
+      <div class="container impact-grid">
+        <div><span class="eyebrow" style="color:#c7dfd2">The difference we seek</span><h2>A little breathing room can change everything.</h2><p style="color:rgba(255,255,255,.72)">Every gift is directed toward a reviewed need, a written plan, and accountable follow-through.</p></div>
+        <div class="impact-list">
+          <div class="impact-item"><strong>100%</strong><span>focus on a stated need</span></div>
+          <div class="impact-item"><strong>1:1</strong><span>individual case review</span></div>
+          <div class="impact-item"><strong>Private</strong><span>respectful and confidential</span></div>
+          <div class="impact-item"><strong>Local</strong><span>community-led decisions</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quote-section">
+      <div class="container quote-grid">
+        <div><span class="eyebrow">One family at a time</span></div>
+        <blockquote>“The first step out of debt is not shame—it is support, a clear plan, and someone willing to stand beside you.”<cite>— The Dakshina community promise</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Help someone take the next step, not the next loan.</h2>
+      <a class="btn btn-light" href="donation.html">Make a donation</a>
+    </section>
+  </main>
+
+  <footer>
     <div class="container">
-        <div class="row">
-            <div class="col-md-4 mb-3">
-                <h5>Contact</h5>
-                <p class="small mb-1">Dakshina Online Pvt. Ltd.</p>
-                <p class="small mb-1">123 Spiritual Lane, Harmony City</p>
-                <p class="small mb-1">Email: support@dakshinaonline.com</p>
-            </div>
-            <div class="col-md-4 mb-3">
-                <h5>Quick Links</h5>
-                <ul class="list-unstyled small">
-                    <li><a class="text-light" href="index.html">Home</a></li>
-                    <li><a class="text-light" href="donation.html">Donate</a></li>
-                    <li><a class="text-light" href="about.html">About</a></li>
-                </ul>
-            </div>
-            <div class="col-md-4 mb-3">
-                <h5>About</h5>
-                <p class="small mb-0">Dakshina Online connects seekers with authentic spiritual content from temples, priests, and sages.</p>
-            </div>
-        </div>
-        <div class="text-center pt-2 border-top border-secondary mt-3 small"> 2026 Dakshina Online. All rights reserved.</div>
+      <div class="footer-grid">
+        <div><a class="brand" href="index.html"><span class="brand-mark">D</span><span>Dakshina</span></a><p>Compassionate support for people navigating debt and financial hardship.</p></div>
+        <div><h3>Explore</h3><div class="footer-links"><a href="about.html">Our work</a><a href="#stories">Stories</a><a href="donation.html">Donate</a></div></div>
+        <div><h3>Support</h3><div class="footer-links"><a href="mailto:help@dakshina.org">help@dakshina.org</a><a href="about.html#privacy">Privacy & dignity</a></div></div>
+      </div>
+      <div class="copyright">© 2026 Dakshina. Community relief initiative.</div>
     </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-..." crossorigin="anonymous"></script>
+  </footer>
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', open);
+    });
+  </script>
 </body>
 </html>
